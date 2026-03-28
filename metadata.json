@@ -1,0 +1,9 @@
+{
+  "name": "Vora Intelligence",
+  "description": "A premium, super-intelligent AI assistant with a modern editorial interface, designed to be your friendly and helpful companion.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

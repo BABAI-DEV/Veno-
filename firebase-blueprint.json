@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user profile and personalization data.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique user ID from Firebase Auth." },
+        "displayName": { "type": "string", "description": "User's display name." },
+        "email": { "type": "string", "description": "User's email address." },
+        "photoURL": { "type": "string", "description": "URL to user's profile picture." },
+        "about": { "type": "string", "description": "Information about the user gathered during onboarding." },
+        "onboardingCompleted": { "type": "boolean", "description": "Whether the user has finished the initial setup." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the profile was created." }
+      },
+      "required": ["uid", "email"]
+    },
+    "Chat": {
+      "title": "Chat Session",
+      "description": "Metadata for a chat conversation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique chat ID." },
+        "uid": { "type": "string", "description": "Owner's user ID." },
+        "title": { "type": "string", "description": "Short title for the conversation." },
+        "isTemporary": { "type": "boolean", "description": "If true, chat is not persisted permanently." },
+        "createdAt": { "type": "number", "description": "Timestamp of creation." }
+      },
+      "required": ["id", "uid", "title", "createdAt"]
+    },
+    "Message": {
+      "title": "Chat Message",
+      "description": "A single message within a chat.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique message ID." },
+        "role": { "type": "string", "enum": ["user", "assistant"], "description": "The sender's role." },
+        "content": { "type": "string", "description": "The message text." },
+        "createdAt": { "type": "number", "description": "Timestamp of sending." }
+      },
+      "required": ["id", "role", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profile document."
+    },
+    "/users/{uid}/chats/{chatId}": {
+      "schema": "Chat",
+      "description": "Chat session metadata."
+    },
+    "/users/{uid}/chats/{chatId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Individual messages in a chat."
+    }
+  }
+}
